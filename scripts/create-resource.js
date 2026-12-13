@@ -31,11 +31,6 @@ version '${packageJson.version}'
 repository '${packageJson.repository.url}'
 description '${packageJson.description}'
 
-dependencies {
-    '/server:27092',
-    '/onesync',
-}
-
 ui_page 'web/index.html'
 
 files {
