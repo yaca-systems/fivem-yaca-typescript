@@ -1,5 +1,5 @@
 export * from './cache'
 export * from './events'
 export * from './generator'
-export * from './versioncheck'
 export * from './requirements'
+export * from './versioncheck'

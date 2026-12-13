@@ -19,11 +19,11 @@
         "create-resource": "turbo create-resource --env-mode=loose && node scripts/create-resource.js"
     },
     "devDependencies": {
-        "@biomejs/biome": "^2.5.8",
+        "@biomejs/biome": "^2.6.11",
+        "@types/node": "^24.13.3",
         "esbuild": "^0.28.2",
         "turbo": "^2.10.10",
-        "typescript": "^6.0.3",
-        "@types/node": "^24.13.3"
+        "typescript": "^6.0.3"
     },
     "packageManager": "pnpm@12.29.0"
 }

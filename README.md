@@ -36,7 +36,7 @@ Get the enabled status of the voice system as `boolean`.
 Get the current voice range of the player as `int`.
 
 | Parameter | Type     | Description                                                                |
-|-----------|----------|----------------------------------------------------------------------------|
+| --------- | -------- | -------------------------------------------------------------------------- |
 | serverId  | `number` | The ID of the remote player, if not provided the local player will be used |
 
 #### `getVoiceRanges(): int[]`
@@ -56,7 +56,7 @@ Set the voice range of the player.
 Check if a player is currently talking.
 
 | Parameter | Type     | Description                          |
-|-----------|----------|--------------------------------------|
+| --------- | -------- | ------------------------------------ |
 | serverId  | `number` | The ID of the remote player to check |
 
 #### `setVoiceRangeChangeAllowedState(state: boolean): void`
@@ -64,7 +64,7 @@ Check if a player is currently talking.
 Enable or disable the possibility to change the voice range.
 
 | Parameter | Type      | Description                                                |
-|-----------|-----------|------------------------------------------------------------|
+| --------- | --------- | ---------------------------------------------------------- |
 | state     | `boolean` | `true` to allow the voice range change, `false` to disable |
 
 #### `getVoiceRangeChangeAllowedState(): boolean`
@@ -76,7 +76,7 @@ Get the voice range change allowed state of the player as `boolean`.
 Set the maximum allowed voice range of the player in meters to limit the voice range temporarily.
 
 | Parameter | Type     | Description                                                       |
-|-----------|----------|-------------------------------------------------------------------|
+| --------- | -------- | ----------------------------------------------------------------- |
 | range     | `number` | `-1` to disable the limit, or a number in meters to set the limit |
 
 #### `getMaxVoiceRange(): number`
@@ -124,7 +124,7 @@ elsewhere during a spectate. Being heard is separate, see Spectate Voice (Ghosti
 txAdmin calls this through its own events, cycling targets included. Any other spectate system has to call it itself.
 
 | Parameter | Type              | Description       |
-|-----------|-------------------|-------------------|
+| --------- | ----------------- | ----------------- |
 | playerId  | `number \| false` | the player to set |
 
 #### `getSpectatingPlayer(): number`
@@ -153,17 +153,17 @@ Returns `undefined` as long as the plugin has not joined yet.
 Set a temporary volume factor for a player, e.g. for a whisper or shout system. The value is clamped to `0.1` - `2.0`,
 `1.0` resets it.
 
-| Parameter      | Type     | Description                             |
-|----------------|----------|-----------------------------------------|
-| serverId       | `number` | The ID of the remote player             |
-| volumeModifier | `number` | The volume factor, between 0.1 and 2.0  |
+| Parameter      | Type     | Description                            |
+| -------------- | -------- | -------------------------------------- |
+| serverId       | `number` | The ID of the remote player            |
+| volumeModifier | `number` | The volume factor, between 0.1 and 2.0 |
 
 #### `getPlayerVolumeModifier(serverId: number): number`
 
 Get the temporary volume factor of a player as `number`, `1.0` if none is set.
 
 | Parameter | Type     | Description                 |
-|-----------|----------|-----------------------------|
+| --------- | -------- | --------------------------- |
 | serverId  | `number` | The ID of the remote player |
 
 ### Radio
@@ -173,7 +173,7 @@ Get the temporary volume factor of a player as `number`, `1.0` if none is set.
 Enables or disables the radio system.
 
 | Parameter | Type      | Description                                    |
-|-----------|-----------|------------------------------------------------|
+| --------- | --------- | ---------------------------------------------- |
 | state     | `boolean` | `true` to enable the radio, `false` to disable |
 
 #### `isRadioEnabled(): boolean`
@@ -185,7 +185,7 @@ Returns whether the radio system is enabled as `boolean`.
 Changes the radio frequency of the active channel.
 
 | Parameter | Type     | Description                                |
-|-----------|----------|--------------------------------------------|
+| --------- | -------- | ------------------------------------------ |
 | frequency | `string` | The frequency to set the active channel to |
 
 #### `changeRadioFrequencyRaw(channel: number, frequency: string)`
@@ -193,7 +193,7 @@ Changes the radio frequency of the active channel.
 Changes the radio frequency.
 
 | Parameter | Type     | Description                                                                           |
-|-----------|----------|---------------------------------------------------------------------------------------|
+| --------- | -------- | ------------------------------------------------------------------------------------- |
 | channel?  | `number` | the channel number. Defaults to the current active channel when no channel is passed. |
 | frequency | `string` | the frequency to set the channel to                                                   |
 
@@ -202,7 +202,7 @@ Changes the radio frequency.
 Returns the frequency of a radio channel as `string`.
 
 | Parameter | Type     | Description                                                                           |
-|-----------|----------|---------------------------------------------------------------------------------------|
+| --------- | -------- | ------------------------------------------------------------------------------------- |
 | channel?  | `number` | the channel number. Defaults to the current active channel when no channel is passed. |
 
 #### `muteRadioChannel(state?: boolean)`
@@ -210,7 +210,7 @@ Returns the frequency of a radio channel as `string`.
 Mutes the current active radio channel.
 
 | Parameter | Type      | Description                                                                      |
-|-----------|-----------|----------------------------------------------------------------------------------|
+| --------- | --------- | -------------------------------------------------------------------------------- |
 | state?    | `boolean` | `true` to mute the channel, `false` to unmute. Defaults to switch if not defined |
 
 #### `muteRadioChannelRaw(channel: number, state?: boolean)`
@@ -218,7 +218,7 @@ Mutes the current active radio channel.
 Mutes a radio channel.
 
 | Parameter | Type      | Description                                                                            |
-|-----------|-----------|----------------------------------------------------------------------------------------|
+| --------- | --------- | -------------------------------------------------------------------------------------- |
 | channel?  | `number`  | the channel to mute. Defaults to the current active channel when no channel is passed. |
 | state?    | `boolean` | `true` to mute the channel, `false` to unmute. Defaults to switch if not defined       |
 
@@ -227,7 +227,7 @@ Mutes a radio channel.
 Returns whether a radio channel is muted as `boolean`.
 
 | Parameter | Type     | Description        |
-|-----------|----------|--------------------|
+| --------- | -------- | ------------------ |
 | channel   | `number` | the channel number |
 
 #### `setActiveRadioChannel(channel: number): bool`
@@ -235,7 +235,7 @@ Returns whether a radio channel is muted as `boolean`.
 Changes the active radio channel. Returns whether the operation was successful as `bool`.
 
 | Parameter | Type     | Description           |
-|-----------|----------|-----------------------|
+| --------- | -------- | --------------------- |
 | channel   | `number` | the new radio channel |
 
 #### `getActiveRadioChannel(): number`
@@ -247,7 +247,7 @@ Returns the active radio channel as `number`.
 Changes the secondary radio channel. Returns whether the operation was successful as `bool`.
 
 | Parameter | Type     | Description           |
-|-----------|----------|-----------------------|
+| --------- | -------- | --------------------- |
 | channel   | `number` | the new radio channel |
 
 #### `getSecondaryRadioChannel(): number`
@@ -259,7 +259,7 @@ Returns the secondary radio channel as `number`.
 Changes the volume of the active radio channel. Returns whether the operation was successful as `bool`.
 
 | Parameter | Type      | Description                    |
-|-----------|-----------|--------------------------------|
+| --------- | --------- | ------------------------------ |
 | higher    | `boolean` | whether to increase the volume |
 
 #### `changeRadioChannelVolumeRaw(channel: number, volume: number): bool`
@@ -267,7 +267,7 @@ Changes the volume of the active radio channel. Returns whether the operation wa
 Changes the volume of a radio channel. Returns whether the operation was successful as `bool`.
 
 | Parameter | Type     | Description                                   |
-|-----------|----------|-----------------------------------------------|
+| --------- | -------- | --------------------------------------------- |
 | channel   | `number` | the channel number                            |
 | volume    | `number` | the volume to set (float between 0.0 and 1.0) |
 
@@ -276,7 +276,7 @@ Changes the volume of a radio channel. Returns whether the operation was success
 Returns the volume of a radio channel as `number`.
 
 | Parameter | Type     | Description        |
-|-----------|----------|--------------------|
+| --------- | -------- | ------------------ |
 | channel   | `number` | the channel number |
 
 #### `changeRadioChannelStereo(): bool`
@@ -288,7 +288,7 @@ Changes the stereo mode of the active radio channel. Returns whether the operati
 Changes the stereo mode of a radio channel. Returns whether the operation was successful as `bool`.
 
 | Parameter | Type     | Description                                                   |
-|-----------|----------|---------------------------------------------------------------|
+| --------- | -------- | ------------------------------------------------------------- |
 | channel   | `number` | the channel number                                            |
 | stereo    | `string` | the stereo mode (`"MONO_LEFT"`, `"MONO_RIGHT"` or `"STEREO"`) |
 
@@ -297,7 +297,7 @@ Changes the stereo mode of a radio channel. Returns whether the operation was su
 Returns the stereo mode of a radio channel as `string`.
 
 | Parameter | Type     | Description        |
-|-----------|----------|--------------------|
+| --------- | -------- | ------------------ |
 | channel   | `number` | the channel number |
 
 #### `radioTalkingStart(state: boolean, channel: number)`
@@ -305,7 +305,7 @@ Returns the stereo mode of a radio channel as `string`.
 Starts or stops talking on the radio.
 
 | Parameter | Type      | Description                              |
-|-----------|-----------|------------------------------------------|
+| --------- | --------- | ---------------------------------------- |
 | state     | `boolean` | `true` to start talking, `false` to stop |
 | channel   | `number`  | the channel to talk on                   |
 
@@ -314,7 +314,7 @@ Starts or stops talking on the radio.
 Sets the radio mode.
 
 | Parameter | Type     | Description                                                      |
-|-----------|----------|------------------------------------------------------------------|
+| --------- | -------- | ---------------------------------------------------------------- |
 | mode      | `string` | the radio mode to set. Can be either `None`, `Direct` or `Tower` |
 
 #### `getRadioMode(): string`
@@ -327,7 +327,7 @@ Overrides the radio towers from `config/towers.json5` for this player. Only used
 Returns `false` if the given towers are invalid.
 
 | Parameter | Type         | Description                                  |
-|-----------|--------------|----------------------------------------------|
+| --------- | ------------ | -------------------------------------------- |
 | towers    | `number[][]` | the tower positions, each one as `[x, y, z]` |
 
 #### `resetRadioTowers()`
@@ -351,7 +351,7 @@ Depending on the radio mode the value is calculated differently:
 - `None`: only the global error level is taken into account
 
 | Parameter | Type     | Description                                                           |
-|-----------|----------|-----------------------------------------------------------------------|
+| --------- | -------- | --------------------------------------------------------------------- |
 | serverId  | `number` | the player to calculate the signal strength to, only used in `Direct` |
 
 #### `setTowerVisualization(state: boolean): boolean`
@@ -361,9 +361,9 @@ in the world. The coverage zones are calculated from the same signal strength th
 coverage of the `Tower` radio mode. It is configured in `towerVisualization` in `config/shared.json5`.
 Returns the new state.
 
-| Parameter | Type      | Description                       |
-|-----------|-----------|-----------------------------------|
-| state     | `boolean` | `true` to show, `false` to hide   |
+| Parameter | Type      | Description                     |
+| --------- | --------- | ------------------------------- |
+| state     | `boolean` | `true` to show, `false` to hide |
 
 #### `toggleTowerVisualization(): boolean`
 
@@ -394,7 +394,7 @@ Returns whether the player is using the megaphone as a `boolean`.
 Sets whether the player can use the megaphone.
 
 | Parameter | Type      | Description                                                                                         |
-|-----------|-----------|-----------------------------------------------------------------------------------------------------|
+| --------- | --------- | --------------------------------------------------------------------------------------------------- |
 | state     | `boolean` | `true` to allow using of megaphone, `false` to disallow                                             |
 | force     | `boolean` | `true` to also allow using the megaphone outside of a vehicle, ignoring `automaticVehicleDetection` |
 
@@ -408,7 +408,7 @@ control back to the automatic vehicle detection.
 Starts or stops using the megaphone.
 
 | Parameter | Type      | Description                            |
-|-----------|-----------|----------------------------------------|
+| --------- | --------- | -------------------------------------- |
 | state     | `boolean` | `true` to start using, `false` to stop |
 
 ### Intercom
@@ -419,17 +419,17 @@ Adds or removes players from the intercom of the local player. The intercom is b
 not positional, so it is only heard by the players it is set for. It has to be set on every client which should
 take part, so run it on both sides of the connection.
 
-| Parameter       | Type                   | Description                                                     |
-|-----------------|------------------------|-----------------------------------------------------------------|
-| playerIDs       | `number \| number[]`   | The remote IDs of the players to add to or remove from the intercom |
-| state           | `boolean`              | `true` to add the players, `false` to remove them                |
-| speakerSettings | `object`               | The loudspeaker settings below, optional                         |
+| Parameter       | Type                 | Description                                                         |
+| --------------- | -------------------- | ------------------------------------------------------------------- |
+| playerIDs       | `number \| number[]` | The remote IDs of the players to add to or remove from the intercom |
+| state           | `boolean`            | `true` to add the players, `false` to remove them                   |
+| speakerSettings | `object`             | The loudspeaker settings below, optional                            |
 
-| Key           | Type          | Description                                                                                            |
-|---------------|---------------|--------------------------------------------------------------------------------------------------------|
+| Key           | Type          | Description                                                                                                                             |
+| ------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `positions`   | `[x, y, z][]` | The loudspeakers the intercom is radiated from, e.g. an intercom with several horns. Omitted means the intercom is heard from its owner |
-| `interiorKey` | `number`      | The interior the loudspeakers stand in, optional                                                        |
-| `roomKey`     | `number`      | The room the loudspeakers stand in, optional                                                            |
+| `interiorKey` | `number`      | The interior the loudspeakers stand in, optional                                                                                        |
+| `roomKey`     | `number`      | The room the loudspeakers stand in, optional                                                                                            |
 
 The same can be done from the server by triggering `client:yaca:addRemovePlayerIntercomFilter` on a client with the
 same parameters.
@@ -470,10 +470,11 @@ Get the remote IDs of the players currently in reach of the ghost as `number[]`.
 Get the enabled status of the voice system as `boolean`.
 
 #### `connectToVoice(source: number)`
+
 Connects a player to the voice system.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `getPlayerAliveStatus(source: number): bool`
@@ -481,7 +482,7 @@ Connects a player to the voice system.
 Get the alive status of a player as `bool`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `setPlayerAliveStatus(source: number, state: bool)`
@@ -489,7 +490,7 @@ Get the alive status of a player as `bool`.
 Set the alive status of a player.
 
 | Parameter | Type      | Description         |
-|-----------|-----------|---------------------|
+| --------- | --------- | ------------------- |
 | source    | `number`  | the player source   |
 | state     | `boolean` | the new alive state |
 
@@ -498,7 +499,7 @@ Set the alive status of a player.
 Get the voice range of a player as `number`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `setPlayerVoiceRange(source: number, range: number)`
@@ -506,7 +507,7 @@ Get the voice range of a player as `number`.
 Set the voice range of a player.
 
 | Parameter | Type     | Description                                                               |
-|-----------|----------|---------------------------------------------------------------------------|
+| --------- | -------- | ------------------------------------------------------------------------- |
 | source    | `number` | the player source                                                         |
 | range     | `number` | The new voice range. Defaults to the default voice range if not provided. |
 
@@ -517,7 +518,7 @@ Set the voice range of a player.
 Returns all players in a radio frequency as `int[]`.
 
 | Parameter | Type     | Description          |
-|-----------|----------|----------------------|
+| --------- | -------- | -------------------- |
 | frequency | `string` | the frequency to get |
 
 #### `setPlayerRadioChannel(source: number, channel: number, frequency: string)`
@@ -525,7 +526,7 @@ Returns all players in a radio frequency as `int[]`.
 Sets the radio channel of a player.
 
 | Parameter | Type     | Description          |
-|-----------|----------|----------------------|
+| --------- | -------- | -------------------- |
 | source    | `number` | the player source    |
 | channel   | `number` | the channel to set   |
 | frequency | `string` | the frequency to set |
@@ -535,7 +536,7 @@ Sets the radio channel of a player.
 Returns whether a player has long range enabled as `bool`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `setPlayerHasLongRange(source: number, state: bool)`
@@ -543,7 +544,7 @@ Returns whether a player has long range enabled as `bool`.
 Sets the long range state of a player.
 
 | Parameter | Type      | Description          |
-|-----------|-----------|----------------------|
+| --------- | --------- | -------------------- |
 | source    | `number`  | the player source    |
 | state     | `boolean` | the long range state |
 
@@ -551,11 +552,11 @@ Sets the long range state of a player.
 
 Sets a frequency or a range as secured.
 
-| Parameter | Type      | Description          |
-|-----------|-----------|----------------------|
-| state     | `boolean` | the secured state    |
-| start     | `string`  | the start frequency  |
-| end       | `string`  | the end frequency    |
+| Parameter | Type      | Description         |
+| --------- | --------- | ------------------- |
+| state     | `boolean` | the secured state   |
+| start     | `string`  | the start frequency |
+| end       | `string`  | the end frequency   |
 
 #### `getSecuredRadioFrequencies(): Array<{ start: string, end?: string }>`
 
@@ -565,13 +566,12 @@ Returns all secured radio frequencies as an array of objects.
 
 Sets a frequency or a range as permitted for a specific player.
 
-| Parameter | Type      | Description          |
-|-----------|-----------|----------------------|
-| src       | `number`  | the player source    |
-| state     | `boolean` | the permitted state  |
-| start     | `string`  | the start frequency  |
-| end       | `string`  | the end frequency    |
-
+| Parameter | Type      | Description         |
+| --------- | --------- | ------------------- |
+| src       | `number`  | the player source   |
+| state     | `boolean` | the permitted state |
+| start     | `string`  | the start frequency |
+| end       | `string`  | the end frequency   |
 
 #### `getPermittedRadioFrequencies(src: number): Array<{ start: string, end?: string }>`
 
@@ -583,7 +583,7 @@ Overrides the radio towers from `config/towers.json5` for all players, also for 
 Only used when the radio mode is `Tower`. Returns `false` if the given towers are invalid.
 
 | Parameter | Type         | Description                                  |
-|-----------|--------------|----------------------------------------------|
+| --------- | ------------ | -------------------------------------------- |
 | towers    | `number[][]` | the tower positions, each one as `[x, y, z]` |
 
 #### `resetRadioTowers()`
@@ -601,7 +601,7 @@ Returns the radio towers which are currently in use as an array of `[x, y, z]` c
 Creates a phone call between two players.
 
 | Parameter | Type      | Description              |
-|-----------|-----------|--------------------------|
+| --------- | --------- | ------------------------ |
 | source    | `number`  | the player source        |
 | target    | `number`  | the target player source |
 | state     | `boolean` | the state of the call    |
@@ -611,7 +611,7 @@ Creates a phone call between two players.
 Creates a phone call between two players with the old effect.
 
 | Parameter | Type      | Description              |
-|-----------|-----------|--------------------------|
+| --------- | --------- | ------------------------ |
 | source    | `number`  | the player source        |
 | target    | `number`  | the target player source |
 | state     | `boolean` | the state of the call    |
@@ -621,7 +621,7 @@ Creates a phone call between two players with the old effect.
 Mutes the player when using the phone.
 
 | Parameter | Type      | Description       |
-|-----------|-----------|-------------------|
+| --------- | --------- | ----------------- |
 | source    | `number`  | the player source |
 | state     | `boolean` | the mute state    |
 
@@ -630,7 +630,7 @@ Mutes the player when using the phone.
 Enable or disable the phone speaker for a player.
 
 | Parameter | Type      | Description             |
-|-----------|-----------|-------------------------|
+| --------- | --------- | ----------------------- |
 | source    | `number`  | the player source       |
 | state     | `boolean` | the phone speaker state |
 
@@ -639,7 +639,7 @@ Enable or disable the phone speaker for a player.
 Returns whether a player is in a phone call as `[bool, number[]]`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `setGlobalErrorLevel(level: number)`
@@ -647,7 +647,7 @@ Returns whether a player is in a phone call as `[bool, number[]]`.
 Sets the global error level.
 
 | Parameter | Type     | Description     |
-|-----------|----------|-----------------|
+| --------- | -------- | --------------- |
 | level     | `number` | the error level |
 
 #### `getGlobalErrorLevel(): number`
@@ -658,36 +658,36 @@ Returns the global error level as `number`.
 
 Returns the Teamspeak name of a player by their player ID. If the player or the name is not found, an empty string is returned and an error is logged in Console.
 
-| Parameter | Type     | Description        |
-|-----------|----------|--------------------|
-| playerId  | `number` | The player source  |
+| Parameter | Type     | Description       |
+| --------- | -------- | ----------------- |
+| playerId  | `number` | The player source |
 
 #### `getPlayerTeamSpeakUniqueIdentifier(playerId: number): string`
 
 Returns the TeamSpeak client unique identifier (UID) of a player, reported by the plugin when it joined. Returns an
 empty string as long as it is not known. Use it to bind a player to their TeamSpeak identity server side.
 
-| Parameter | Type     | Description        |
-|-----------|----------|--------------------|
-| playerId  | `number` | The player source  |
+| Parameter | Type     | Description       |
+| --------- | -------- | ----------------- |
+| playerId  | `number` | The player source |
 
 #### `setPlayerVolumeModifier(playerId: number, volumeModifier: number)`
 
 Set a temporary volume factor for a player on all clients, e.g. for a whisper or shout system. The value is clamped
 to `0.1` - `2.0`, `1.0` resets it. The factor is kept server side and replayed to players who connect later.
 
-| Parameter      | Type     | Description                             |
-|----------------|----------|-----------------------------------------|
-| playerId       | `number` | The player source                       |
-| volumeModifier | `number` | The volume factor, between 0.1 and 2.0  |
+| Parameter      | Type     | Description                            |
+| -------------- | -------- | -------------------------------------- |
+| playerId       | `number` | The player source                      |
+| volumeModifier | `number` | The volume factor, between 0.1 and 2.0 |
 
 #### `getPlayerVolumeModifier(playerId: number): number`
 
 Returns the temporary volume factor of a player as `number`, `1.0` if none is set.
 
-| Parameter | Type     | Description        |
-|-----------|----------|--------------------|
-| playerId  | `number` | The player source  |
+| Parameter | Type     | Description       |
+| --------- | -------- | ----------------- |
+| playerId  | `number` | The player source |
 
 #### `setPlayerMicrophone(playerId: number, state: boolean, settings?: object)`
 
@@ -697,7 +697,7 @@ player holding it. The player keeps their proximity voice, so someone next to th
 voice. Calling again while on updates the loudspeakers and the range of a running microphone.
 
 | Parameter | Type      | Description                                |
-|-----------|-----------|--------------------------------------------|
+| --------- | --------- | ------------------------------------------ |
 | playerId  | `number`  | The player at the microphone               |
 | state     | `boolean` | Whether the microphone is turned on or off |
 | settings  | `object`  | The microphone settings below, optional    |
@@ -705,7 +705,7 @@ voice. Calling again while on updates the loudspeakers and the range of a runnin
 The `settings` object:
 
 | Key           | Type          | Description                                                                                                     |
-|---------------|---------------|-----------------------------------------------------------------------------------------------------------------|
+| ------------- | ------------- | --------------------------------------------------------------------------------------------------------------- |
 | `positions`   | `[x, y, z][]` | The loudspeakers the voice is radiated from. Omitted means it is emitted from the player holding the microphone |
 | `range`       | `number`      | How far it is heard, measured against the nearest loudspeaker. Omitted means it is not distance gated at all    |
 | `interiorKey` | `number`      | The room the loudspeakers stand in. Normally left out, see below                                                |
@@ -719,9 +719,9 @@ is the honest answer, because the room of a loudspeaker is the room it hangs in,
 
 Returns the settings of the running microphone of a player, `false` if none is on.
 
-| Parameter | Type     | Description        |
-|-----------|----------|--------------------|
-| playerId  | `number` | The player source  |
+| Parameter | Type     | Description       |
+| --------- | -------- | ----------------- |
+| playerId  | `number` | The player source |
 
 ### Spectate Voice (Ghosting)
 
@@ -739,10 +739,10 @@ number to pin it instead, capped at the largest configured voice range.
 Only the server can enable this. The client reports which players are in reach, but that report is dropped unless the
 server enabled ghosting for him first.
 
-| Parameter | Type      | Description                                        |
-|-----------|-----------|----------------------------------------------------|
-| source    | `number`  | the player source                                  |
-| state     | `boolean` | the new ghosting state                             |
+| Parameter | Type              | Description                                                     |
+| --------- | ----------------- | --------------------------------------------------------------- |
+| source    | `number`          | the player source                                               |
+| state     | `boolean`         | the new ghosting state                                          |
 | range     | `number \| false` | a fixed reach, optional - follows his voice range when left out |
 
 #### `isPlayerGhosting(source: number): boolean`
@@ -750,7 +750,7 @@ server enabled ghosting for him first.
 Get whether a player is ghosting as `boolean`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `setPlayerGhostingRange(source: number, range: number | false)`
@@ -759,17 +759,17 @@ Change the reach of a ghost without touching his ghosting state. `false` hands i
 
 Does nothing for a player who is not ghosting. Enable ghosting first, or pass the reach to `setPlayerGhosting`.
 
-| Parameter | Type              | Description                                         |
-|-----------|-------------------|-----------------------------------------------------|
-| source    | `number`          | the player source                                   |
-| range     | `number \| false` | a fixed reach, `false` to follow his voice range     |
+| Parameter | Type              | Description                                      |
+| --------- | ----------------- | ------------------------------------------------ |
+| source    | `number`          | the player source                                |
+| range     | `number \| false` | a fixed reach, `false` to follow his voice range |
 
 #### `getPlayerGhostingRange(source: number): number | false`
 
 Get the pinned reach of a ghost as `number`, `false` if it follows his voice range.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 #### `getGhostedPlayers(source: number): number[]`
@@ -777,7 +777,7 @@ Get the pinned reach of a ghost as `number`, `false` if it follows his voice ran
 Get the sources of the players currently in reach of a ghost as `number[]`.
 
 | Parameter | Type     | Description       |
-|-----------|----------|-------------------|
+| --------- | -------- | ----------------- |
 | source    | `number` | the player source |
 
 </details>
@@ -792,7 +792,7 @@ Get the sources of the players currently in reach of a ghost as `number[]`.
 The event is triggered when the plugin is initialized.
 
 | Parameter                 | Type                  | Description                                       |
-|---------------------------|-----------------------|---------------------------------------------------|
+| ------------------------- | --------------------- | ------------------------------------------------- |
 | clientId                  | `int`                 | the client id of the local user in teamspeak      |
 | teamSpeakUniqueIdentifier | `string \| undefined` | the teamspeak unique identifier of the local user |
 
@@ -801,7 +801,7 @@ The event is triggered when the plugin is initialized.
 The event is triggered when the plugin state changes.
 
 | Parameter | Type     | Description                                  |
-|-----------|----------|----------------------------------------------|
+| --------- | -------- | -------------------------------------------- |
 | state     | `string` | the current plugin state, as explained below |
 
 The state can be one of the following:
@@ -818,7 +818,7 @@ The state can be one of the following:
 This event is triggered when the voice range of a player is updated.
 
 | Parameter  | Type  | Description               |
-|------------|-------|---------------------------|
+| ---------- | ----- | ------------------------- |
 | range      | `int` | the newly set voice range |
 | rangeIndex | `int` | the index of the range    |
 
@@ -828,7 +828,7 @@ DEPRECATED: Use `yaca:external:microphoneMuteStateChanged` instead.
 The event is triggered when the mute state of a player changes.
 
 | Parameter | Type      | Description        |
-|-----------|-----------|--------------------|
+| --------- | --------- | ------------------ |
 | state     | `boolean` | the new mute state |
 
 ### yaca:external:microphoneMuteStateChanged
@@ -836,7 +836,7 @@ The event is triggered when the mute state of a player changes.
 The event is triggered when the microphone mute state of a player changes.
 
 | Parameter | Type      | Description        |
-|-----------|-----------|--------------------|
+| --------- | --------- | ------------------ |
 | state     | `boolean` | the new mute state |
 
 ### yaca:external:microphoneDisabledStateChanged
@@ -844,7 +844,7 @@ The event is triggered when the microphone mute state of a player changes.
 The event is triggered when the microphone disabled state of a player changes.
 
 | Parameter | Type      | Description        |
-|-----------|-----------|--------------------|
+| --------- | --------- | ------------------ |
 | state     | `boolean` | the new mute state |
 
 ### yaca:external:soundMuteStateChanged
@@ -852,7 +852,7 @@ The event is triggered when the microphone disabled state of a player changes.
 The event is triggered when the sound mute state of a player changes.
 
 | Parameter | Type      | Description        |
-|-----------|-----------|--------------------|
+| --------- | --------- | ------------------ |
 | state     | `boolean` | the new mute state |
 
 ### yaca:external:soundDisabledStateChanged
@@ -860,7 +860,7 @@ The event is triggered when the sound mute state of a player changes.
 The event is triggered when the sound disabled state of a player changes.
 
 | Parameter | Type      | Description        |
-|-----------|-----------|--------------------|
+| --------- | --------- | ------------------ |
 | state     | `boolean` | the new mute state |
 
 ### yaca:external:isTalking
@@ -868,7 +868,7 @@ The event is triggered when the sound disabled state of a player changes.
 The event is triggered when a player starts or stops talking.
 
 | Parameter | Type      | Description           |
-|-----------|-----------|-----------------------|
+| --------- | --------- | --------------------- |
 | state     | `boolean` | the new talking state |
 
 ### yaca:external:megaphoneState
@@ -876,7 +876,7 @@ The event is triggered when a player starts or stops talking.
 The event is triggered when the megaphone state of a player changes.
 
 | Parameter | Type      | Description             |
-|-----------|-----------|-------------------------|
+| --------- | --------- | ----------------------- |
 | state     | `boolean` | the new megaphone state |
 
 ### yaca:external:microphoneState
@@ -884,24 +884,24 @@ The event is triggered when the megaphone state of a player changes.
 The event is triggered when the microphone (PA) state of the local player changes.
 
 | Parameter | Type      | Description              |
-|-----------|-----------|--------------------------|
+| --------- | --------- | ------------------------ |
 | state     | `boolean` | the new microphone state |
 
 ### yaca:external:ghostingState
 
 The event is triggered when the ghosting state of the local player changes.
 
-| Parameter | Type      | Description                            |
-|-----------|-----------|----------------------------------------|
-| state     | `boolean` | the new ghosting state                 |
-| range     | `number`  | how far the ghost reaches              |
+| Parameter | Type      | Description               |
+| --------- | --------- | ------------------------- |
+| state     | `boolean` | the new ghosting state    |
+| range     | `number`  | how far the ghost reaches |
 
 ### yaca:external:setRadioMuteState
 
 The event is triggered when the radio mute state of a player changes.
 
 | Parameter | Type      | Description                                 |
-|-----------|-----------|---------------------------------------------|
+| --------- | --------- | ------------------------------------------- |
 | channel   | `number`  | the channel where the mute state is changed |
 | state     | `boolean` | the new mute state                          |
 
@@ -910,7 +910,7 @@ The event is triggered when the radio mute state of a player changes.
 The event is triggered when the radio state of a player changes.
 
 | Parameter | Type      | Description                                                          |
-|-----------|-----------|----------------------------------------------------------------------|
+| --------- | --------- | -------------------------------------------------------------------- |
 | state     | `boolean` | `true` when the radio is enabled, `false` when the radio is disabled |
 
 ### yaca:external:changedActiveRadioChannel
@@ -918,7 +918,7 @@ The event is triggered when the radio state of a player changes.
 The event is triggered when the active radio channel of a player changes.
 
 | Parameter | Type     | Description                  |
-|-----------|----------|------------------------------|
+| --------- | -------- | ---------------------------- |
 | channel   | `number` | the new active radio channel |
 
 ### yaca:external:changedSecondaryRadioChannel
@@ -926,7 +926,7 @@ The event is triggered when the active radio channel of a player changes.
 The event is triggered when the secondary radio channel of a player changes.
 
 | Parameter | Type     | Description                                       |
-|-----------|----------|---------------------------------------------------|
+| --------- | -------- | ------------------------------------------------- |
 | channel   | `number` | the new active radio channel, or `-1` if disabled |
 
 ### yaca:external:setRadioVolume
@@ -934,7 +934,7 @@ The event is triggered when the secondary radio channel of a player changes.
 The event is triggered when the radio volume of a player changes.
 
 | Parameter | Type     | Description           |
-|-----------|----------|-----------------------|
+| --------- | -------- | --------------------- |
 | channel   | `number` | the channel to change |
 | volume    | `number` | the new volume to set |
 
@@ -943,7 +943,7 @@ The event is triggered when the radio volume of a player changes.
 The event is triggered when the stereo mode of a radio channel changes.
 
 | Parameter | Type     | Description                                                                                   |
-|-----------|----------|-----------------------------------------------------------------------------------------------|
+| --------- | -------- | --------------------------------------------------------------------------------------------- |
 | channel   | `number` | the channel to change                                                                         |
 | stereo    | `string` | `"MONO_LEFT"` for the left ear, `"MONO_RIGHT"` for the right ear and `"STEREO"` for both ears |
 
@@ -952,7 +952,7 @@ The event is triggered when the stereo mode of a radio channel changes.
 The event is triggered when the radio frequency of a player changes.
 
 | Parameter | Type     | Description          |
-|-----------|----------|----------------------|
+| --------- | -------- | -------------------- |
 | channel   | `number` | the channel to set   |
 | frequency | `string` | the frequency to set |
 
@@ -961,7 +961,7 @@ The event is triggered when the radio frequency of a player changes.
 The event is triggered when a player starts or stops talking on the radio.
 
 | Parameter | Type      | Description                                |
-|-----------|-----------|--------------------------------------------|
+| --------- | --------- | ------------------------------------------ |
 | state     | `boolean` | the new talking state                      |
 | channel   | `number`  | the channel where the player is talking at |
 
@@ -970,7 +970,7 @@ The event is triggered when a player starts or stops talking on the radio.
 The event is triggered when a player starts or stops receiving on the radio.
 
 | Parameter | Type      | Description                                    |
-|-----------|-----------|------------------------------------------------|
+| --------- | --------- | ---------------------------------------------- |
 | state     | `boolean` | the new receiver state                         |
 | channel   | `number`  | the channel from which the player is receiving |
 | playerId  | `number`  | the server ID of the player who is talking     |
@@ -980,7 +980,7 @@ The event is triggered when a player starts or stops receiving on the radio.
 The event is triggered when a notification should be shown.
 
 | Parameter | Type     | Description                                                  |
-|-----------|----------|--------------------------------------------------------------|
+| --------- | -------- | ------------------------------------------------------------ |
 | message   | `string` | the message to show                                          |
 | type      | `string` | the type of the message (`"inform"`, `"error"`, `"success"`) |
 
@@ -997,7 +997,7 @@ end)
 The event is triggered when the player changes the channel to the ingame or excluded channel.
 
 | Parameter   | Type     | Description                                                                                                      |
-|-------------|----------|------------------------------------------------------------------------------------------------------------------|
+| ----------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
 | channelType | `string` | `INGAME_CHANNEL` when moving into the ingame channel and `EXCLUDED_CHANNEL` when moving into a excluded channel. |
 
 </details>
@@ -1009,7 +1009,7 @@ The event is triggered when the player changes the channel to the ingame or excl
 The event is triggered when the megaphone state of a player changes.
 
 | Parametr | Type      | Description             |
-|----------|-----------|-------------------------|
+| -------- | --------- | ----------------------- |
 | source   | `int`     | the player source       |
 | state    | `boolean` | the new megaphone state |
 
@@ -1018,7 +1018,7 @@ The event is triggered when the megaphone state of a player changes.
 The event is triggered when a phone call is started or ended.
 
 | Parameter | Type             | Description                                                                     |
-|-----------|------------------|---------------------------------------------------------------------------------|
+| --------- | ---------------- | ------------------------------------------------------------------------------- |
 | source    | `int`            | the player source                                                               |
 | target    | `int`            | the target player source                                                        |
 | state     | `boolean`        | the new phone call state                                                        |
@@ -1029,7 +1029,7 @@ The event is triggered when a phone call is started or ended.
 The event is triggered when the phone speaker state of a player changes.
 
 | Parameter | Type      | Description                 |
-|-----------|-----------|-----------------------------|
+| --------- | --------- | --------------------------- |
 | source    | `int`     | the player source           |
 | state     | `boolean` | the new phone speaker state |
 
@@ -1039,7 +1039,7 @@ The event is triggered when the plugin of a player reported its TeamSpeak client
 Use it to bind the player to their TeamSpeak identity server side.
 
 | Parameter                 | Type     | Description                                   |
-|---------------------------|----------|-----------------------------------------------|
+| ------------------------- | -------- | --------------------------------------------- |
 | source                    | `int`    | the player source                             |
 | teamSpeakUniqueIdentifier | `string` | the teamspeak unique identifier of the player |
 
@@ -1048,7 +1048,7 @@ Use it to bind the player to their TeamSpeak identity server side.
 The event is triggered when the radio frequency of a player changes.
 
 | Parameter | Type     | Description                                                      |
-|-----------|----------|------------------------------------------------------------------|
+| --------- | -------- | ---------------------------------------------------------------- |
 | source    | `int`    | the player source                                                |
 | channel   | `int`    | the channel where the frequency was set                          |
 | frequency | `string` | the frequency to set, `"0"` when the player has left the channel |
@@ -1062,7 +1062,7 @@ to a secured frequency. Switching from one frequency to another emits the event 
 The event is triggered when the radio mute state of a player changes.
 
 | Parameter | Type      | Description                                  |
-|-----------|-----------|----------------------------------------------|
+| --------- | --------- | -------------------------------------------- |
 | source    | `int`     | the player source                            |
 | channel   | `int`     | the channel where the mute state was changed |
 | state     | `boolean` | the new mute state                           |
@@ -1071,10 +1071,10 @@ The event is triggered when the radio mute state of a player changes.
 
 The event is triggered when the ghosting state of a player changes.
 
-| Parameter | Type                  | Description                                          |
-|-----------|-----------------------|------------------------------------------------------|
-| source    | `int`                 | the player source                                    |
-| state     | `boolean`             | the new ghosting state                               |
+| Parameter | Type                  | Description                                                   |
+| --------- | --------------------- | ------------------------------------------------------------- |
+| source    | `int`                 | the player source                                             |
+| state     | `boolean`             | the new ghosting state                                        |
 | range     | `number \| undefined` | the ghosting range, undefined when it follows his voice range |
 
 </details>
