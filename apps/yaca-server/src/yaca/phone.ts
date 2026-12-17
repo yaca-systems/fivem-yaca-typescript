@@ -3,6 +3,8 @@ import { YacaFilterEnum } from '@yaca-voice/types'
 import { triggerClientEvent } from '../utils/events'
 import type { YaCAPlayer, YaCAServerModule } from './main'
 
+const RANGE_TOLERANCE = 5
+
 /**
  * The phone module for the server.
  */
@@ -37,9 +39,13 @@ export class YaCAServerPhoneModle {
                 return
             }
 
+            const speakerTargets = Player(source).state[PHONE_SPEAKER_STATE_NAME]
+                ? (enableForTargets ?? []).filter((targetID) => this.isInRange(source, targetID, this.serverModule.sharedConfig.maxPhoneSpeakerRange))
+                : []
+
             const listeners = player.voiceSettings.phoneSpeakerListeners
-            for (const targetID of enableForTargets ?? []) {
-                if (this.serverModule.players.has(targetID)) listeners.add(targetID)
+            for (const targetID of speakerTargets) {
+                listeners.add(targetID)
             }
             for (const targetID of disableForTargets ?? []) {
                 listeners.delete(targetID)
@@ -52,10 +58,10 @@ export class YaCAServerPhoneModle {
                         continue
                     }
 
-                    const enableFor = enableForTargets?.filter((targetID) => targetID !== callTarget)
+                    const enableFor = speakerTargets.filter((targetID) => targetID !== callTarget)
                     const disableFor = disableForTargets?.filter((targetID) => targetID !== callTarget)
 
-                    if (enableFor?.length) {
+                    if (enableFor.length) {
                         emitNet('client:yaca:playersToPhoneSpeakerEmitWhisper', callTarget, enableFor, true)
                     }
 
@@ -179,6 +185,15 @@ export class YaCAServerPhoneModle {
 
             return [player.voiceSettings.inCallWith.size > 0, [...player.voiceSettings.inCallWith]]
         })
+    }
+
+    private isInRange(src: number, targetID: number, range: number): boolean {
+        if (!this.serverModule.players.has(targetID)) return false
+
+        const [x1, y1, z1] = GetEntityCoords(GetPlayerPed(src.toString()))
+        const [x2, y2, z2] = GetEntityCoords(GetPlayerPed(targetID.toString()))
+
+        return Math.hypot(x1 - x2, y1 - y2, z1 - z2) <= range + RANGE_TOLERANCE
     }
 
     /**
