@@ -1033,6 +1033,15 @@ The event is triggered when the phone speaker state of a player changes.
 | source    | `int`     | the player source           |
 | state     | `boolean` | the new phone speaker state |
 
+### yaca:external:phoneMute
+
+The event is triggered when the phone mute state of a player changes.
+
+| Parameter | Type      | Description              |
+| --------- | --------- | ------------------------ |
+| source    | `int`     | the player source        |
+| state     | `boolean` | the new phone mute state |
+
 ### yaca:external:playerTeamSpeakIdentifier
 
 The event is triggered when the plugin of a player reported its TeamSpeak client unique identifier (UID) on join.
