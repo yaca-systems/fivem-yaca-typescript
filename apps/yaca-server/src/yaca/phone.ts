@@ -88,7 +88,14 @@ export class YaCAServerPhoneModle {
                 return
             }
 
-            if (enableForTargets?.length) {
+            const canEmit = this.serverModule.sharedConfig.phoneHearPlayersNearby !== 'PHONE_SPEAKER' || Player(source).state[PHONE_SPEAKER_STATE_NAME]
+            const nearbyTargets = canEmit
+                ? (enableForTargets ?? []).filter(
+                      (targetID) => player.voiceSettings.ghosting || this.isInRange(source, targetID, this.serverModule.getPlayerVoiceRange(targetID)),
+                  )
+                : []
+
+            if (nearbyTargets.length) {
                 const relayedCallTargets: number[] = []
 
                 for (const callTarget of player.voiceSettings.inCallWith) {
@@ -98,7 +105,7 @@ export class YaCAServerPhoneModle {
                     const relayTargets: number[] = []
                     const relayClientIds: number[] = []
 
-                    for (const targetID of enableForTargets) {
+                    for (const targetID of nearbyTargets) {
                         if (targetID === callTarget || callTargetPlayer.voiceSettings.inCallWith.has(targetID)) continue
 
                         const target = this.serverModule.players.get(targetID)
