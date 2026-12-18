@@ -194,6 +194,14 @@ export class YaCAServerPhoneModle {
         })
     }
 
+    /**
+     * Whether the target is within the given range of the source player, including the serverside position tolerance.
+     *
+     * @param {number} src - The source player.
+     * @param {number} targetID - The target player.
+     * @param {number} range - The allowed range in meters.
+     * @returns {boolean} False if the target is not a known YaCA player.
+     */
     private isInRange(src: number, targetID: number, range: number): boolean {
         if (!this.serverModule.players.has(targetID)) return false
 
